@@ -1,0 +1,8 @@
+/target
+/linkbox.db
+/linkbox.db-shm
+/linkbox.db-wal
+/*.db
+/*.db-shm
+/*.db-wal
+.env

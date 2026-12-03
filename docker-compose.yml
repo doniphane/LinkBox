@@ -1,0 +1,26 @@
+services:
+  linkbox:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: linkbox:local
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: "sqlite:///data/linkbox.db"
+      LEPTOS_SITE_ADDR: "0.0.0.0:3000"
+      LEPTOS_SITE_ROOT: "site"
+      LEPTOS_OUTPUT_NAME: "linkbox"
+      LEPTOS_ENV: "PROD"
+    volumes:
+      - linkbox-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  linkbox-data:
